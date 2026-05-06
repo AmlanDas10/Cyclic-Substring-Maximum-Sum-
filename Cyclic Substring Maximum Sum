@@ -1,0 +1,24 @@
+def max_cyclic_unique_sum(S):
+    n = len(S)
+    T = S + S
+
+    visited = [False] * 26
+    left = 0
+    curr_sum = 0
+    max_sum = 0
+
+    for right in range(2 * n):
+        idx = ord(T[right]) - ord('a')
+
+        while visited[idx] or (right - left + 1 > n):
+            left_idx = ord(T[left]) - ord('a')
+            visited[left_idx] = False
+            curr_sum -= (left_idx + 1)
+            left += 1
+
+        visited[idx] = True
+        curr_sum += (idx + 1)
+
+        max_sum = max(max_sum, curr_sum)
+
+    return max_sum
